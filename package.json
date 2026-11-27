@@ -1,0 +1,15 @@
+{
+  "name": "folio-76-portfolio",
+  "version": "1.0.0",
+  "description": "A 1970s editorial magazine-style full-stack portfolio website with SQLite and built-in CMS, ready for GCP Compute Engine.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIHAN REN — guest@sihan:~</title>
+  <meta name="description" content="Retro command-line Linux portfolio backed by Node.js and SQLite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/magazine.css?v=18" />
+</head>
+<body>
+  <main class="tty-viewport" id="tty-viewport" aria-label="Interactive Linux Terminal">
+    <div class="tty-container">
+      <div class="tty-scroll" id="tty-output" role="log" aria-live="polite"></div>
+
+      <form class="tty-prompt-line" id="tty-form" autocomplete="off" hidden>
+        <span class="tty-prompt-label" id="tty-prompt-label"></span>
+        <div class="tty-input-wrap">
+          <input
+            id="tty-input"
+            class="tty-input"
+            type="text"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            aria-label="Terminal command input"
+            autofocus
+          />
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Optional Status Bar: hidden until toggled via `status` -->
+  <footer class="bbs-status-bar" id="status-bar" role="status" aria-label="Terminal Status Bar" hidden>
+    <div class="bbs-status-bar__inner">
+      <span id="status-bar-brand">THE FOLIO</span>
+      <span class="bbs-status__sep">|</span>
+      <span id="status-cwd">/home/guest</span>
+      <span class="bbs-status__sep">|</span>
+      <span id="status-user">guest@folio</span>
+      <span class="bbs-status__sep">|</span>
+      <span id="theme-label">WARM</span>
+      <span class="bbs-status__sep">|</span>
+      <span id="live-clock">00:00:00</span>
+    </div>
+  </footer>
+
+  <!-- Admin Editor Modal: opened only via CLI (`admin` / `edit` after `login`) -->
+  <div class="modal-backdrop" id="editor-modal" hidden>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+      <div class="modal-titlebar">
+        <span id="editor-modal-title">ADMIN@FOLIO — /SBIN/ADMIN</span>
+        <div class="modal-titlebar__right">
+          <button type="button" class="modal-action" id="editor-logout-btn" hidden>[LOGOUT]</button>
+          <button type="button" class="modal-close" id="close-editor-btn">[X] ESC</button>
+        </div>
+      </div>
+      <div class="modal-content" id="editor-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/js/app.js?v=18"></script>
+</body>
+</html>
