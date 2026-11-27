@@ -46,6 +46,8 @@ fi
 
 cd "$APP_DIR"
 mkdir -p data backups
+# Match node:22-alpine container non-root user (UID/GID 1000) so SQLite WAL is writable
+sudo chown -R 1000:1000 data
 
 if [ ! -f .env ]; then
   SECRET="$(openssl rand -hex 32)"
