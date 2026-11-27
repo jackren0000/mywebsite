@@ -1,0 +1,21 @@
+name: Sync to Linux VM
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Runs automatically once you configure VM_HOST, VM_USER, and VM_SSH_KEY in GitHub Repo Secrets
+    if: ${{ vars.ENABLE_AUTO_DEPLOY == 'true' }}
+    steps:
+      - name: Sync & Rebuild on Remote VM
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            bash ~/sihan-portfolio/scripts/sync-vm.sh
