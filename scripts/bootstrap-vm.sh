@@ -33,9 +33,13 @@ sudo ufw allow 80/tcp >/dev/null 2>&1 || true
 sudo ufw allow 443/tcp >/dev/null 2>&1 || true
 sudo ufw --force enable >/dev/null 2>&1 || true
 
-echo "==> [5/6] Cloning / updating repository at $APP_DIR..."
+echo "==> [5/6] Preparing repository at $APP_DIR..."
 if [ -d "$APP_DIR/.git" ]; then
-  git -C "$APP_DIR" pull --ff-only origin main
+  if git -C "$APP_DIR" remote get-url origin >/dev/null 2>&1; then
+    git -C "$APP_DIR" pull --ff-only origin main
+  else
+    echo "    Local git repo already present (no origin remote set yet)."
+  fi
 else
   git clone "$REPO_URL" "$APP_DIR"
 fi
