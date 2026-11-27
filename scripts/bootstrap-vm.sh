@@ -5,7 +5,7 @@
 # ==============================================================================
 set -euo pipefail
 
-REPO_URL="${1:-https://github.com/jackren0000/sihan-terminal-portfolio.git}"
+REPO_URL="${1:-https://github.com/jackren0000/mywebsite.git}"
 APP_DIR="${APP_DIR:-$HOME/sihan-portfolio}"
 
 echo "==> [1/6] Updating packages & installing prerequisites..."
