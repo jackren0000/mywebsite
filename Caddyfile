@@ -1,4 +1,13 @@
-{$SITE_ADDRESS::80} {
+{$SITE_ADDRESS:sihanren.com} {
+	encode gzip zstd
+	reverse_proxy app:3000
+}
+
+{$WWW_ADDRESS:www.sihanren.com} {
+	redir https://{$SITE_ADDRESS:sihanren.com}{uri} permanent
+}
+
+:80 {
 	encode gzip zstd
 	reverse_proxy app:3000
 }

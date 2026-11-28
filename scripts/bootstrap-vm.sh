@@ -56,9 +56,9 @@ PORT=3000
 DB_PATH=/app/data/folio.sqlite
 ADMIN_PASSWORD=${ADMIN_PASSWORD:-pressroom76}
 SESSION_SECRET=${SECRET}
-# Set NODE_ENV=production once HTTPS with a domain (SITE_ADDRESS=yourdomain.com) is active
-NODE_ENV=development
-SITE_ADDRESS=${SITE_ADDRESS:-:80}
+NODE_ENV=${NODE_ENV:-production}
+SITE_ADDRESS=${SITE_ADDRESS:-sihanren.com}
+WWW_ADDRESS=${WWW_ADDRESS:-www.sihanren.com}
 EOF
   chmod 600 .env
   echo "==> Created .env (remember to change ADMIN_PASSWORD if using default!)"

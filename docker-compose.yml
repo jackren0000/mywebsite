@@ -24,8 +24,9 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      # Use ":80" for IP-only access, or set SITE_ADDRESS=yourdomain.com in .env for automatic HTTPS
-      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      # Automatic HTTPS for sihanren.com (+ www redirect); :80 block keeps IP/healthcheck working
+      SITE_ADDRESS: ${SITE_ADDRESS:-sihanren.com}
+      WWW_ADDRESS: ${WWW_ADDRESS:-www.sihanren.com}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
