@@ -1,6 +1,6 @@
-import { api } from './api.js?v=18';
-import { createEditorialDesk } from './editor.js?v=18';
-import { createLinuxShell } from './shell.js?v=18';
+import { api } from './api.js?v=19';
+import { createEditorialDesk } from './editor.js?v=19';
+import { createLinuxShell } from './shell.js?v=19';
 
 const THEMES = [
   { id: 'warm', name: 'warm', label: 'WARM' },
@@ -95,6 +95,8 @@ const editorialDesk = createEditorialDesk({
 });
 
 const viewportEl = document.getElementById('tty-viewport');
+const welcomeEl = document.getElementById('tty-welcome');
+const cmdPaneEl = document.getElementById('tty-cmd-pane');
 const outputEl = document.getElementById('tty-output');
 const promptLabelEl = document.getElementById('tty-prompt-label');
 const inputEl = document.getElementById('tty-input');
@@ -102,8 +104,9 @@ const formEl = document.getElementById('tty-form');
 
 const shell = createLinuxShell({
   state,
+  welcomeEl,
   outputEl,
-  viewportEl,
+  viewportEl: cmdPaneEl,
   promptLabelEl,
   inputEl,
   statusCwdEl: document.getElementById('status-cwd'),
@@ -144,6 +147,18 @@ inputEl.addEventListener('keydown', (e) => {
     return;
   }
 
+  if (e.key === 'PageUp') {
+    e.preventDefault();
+    cmdPaneEl.scrollTop -= Math.max(120, Math.floor(cmdPaneEl.clientHeight * 0.8));
+    return;
+  }
+
+  if (e.key === 'PageDown') {
+    e.preventDefault();
+    cmdPaneEl.scrollTop += Math.max(120, Math.floor(cmdPaneEl.clientHeight * 0.8));
+    return;
+  }
+
   if (e.ctrlKey && e.key.toLowerCase() === 'l') {
     e.preventDefault();
     shell.execute('clear', { silentEcho: true });
@@ -167,7 +182,7 @@ inputEl.addEventListener('keydown', (e) => {
 viewportEl.addEventListener('click', (e) => {
   if (e.target.closest('a')) return;
   if (window.getSelection()?.toString()) return;
-  inputEl.focus();
+  inputEl.focus({ preventScroll: true });
 });
 
 document.getElementById('close-editor-btn').addEventListener('click', () => {

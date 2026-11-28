@@ -1,5 +1,5 @@
-import { api } from './api.js?v=18';
-import { renderAsciiBanner } from './art.js?v=18';
+import { api } from './api.js?v=19';
+import { renderAsciiBanner } from './art.js?v=19';
 import {
   buildVirtualFS,
   escapeHtml,
@@ -10,12 +10,12 @@ import {
   renderProjectsIndexHtml,
   renderWelcomePageHtml,
   resolveNode
-} from './fs.js?v=18';
+} from './fs.js?v=19';
 import {
   answerQuestionAboutSihan,
   createCipherGame,
   renderTopFrame
-} from './interactive.js?v=18';
+} from './interactive.js?v=19';
 
 const COMMAND_LIST = [
   'welcome', 'home', 'help', 'man', 'ls', 'cd', 'pwd', 'cat', 'tree', 'grep', 'head', 'tail', 'wc',
@@ -36,6 +36,7 @@ const FORTUNES = [
 
 export function createLinuxShell({
   state,
+  welcomeEl,
   outputEl,
   viewportEl,
   promptLabelEl,
@@ -138,9 +139,15 @@ export function createLinuxShell({
     scrollToBottom();
   }
 
+  function renderPinnedWelcome() {
+    if (!welcomeEl || !state.profile) return;
+    welcomeEl.innerHTML = renderWelcomePageHtml(state, isRoot);
+    welcomeEl.hidden = false;
+  }
+
   function showWelcomePage({ clearFirst = true } = {}) {
+    renderPinnedWelcome();
     if (clearFirst) outputEl.innerHTML = '';
-    printHtml(renderWelcomePageHtml(state, isRoot));
     updatePrompt();
     viewportEl.scrollTop = 0;
   }
@@ -149,6 +156,7 @@ export function createLinuxShell({
    * Realistic 3-stage Linux boot (UEFI POST -> kernel/systemd -> structured Welcome Page + CLI).
    */
   async function runBootSequence(formEl) {
+    if (welcomeEl) welcomeEl.hidden = true;
     outputEl.innerHTML = '';
     formEl.hidden = true;
 
@@ -624,6 +632,7 @@ export function createLinuxShell({
       case 'clear':
       case 'cls': {
         outputEl.innerHTML = '';
+        viewportEl.scrollTop = 0;
         updatePrompt();
         return;
       }
@@ -1263,6 +1272,7 @@ export function createLinuxShell({
           async ({ password }) => {
             await api.login(password);
             isRoot = true;
+            if (welcomeEl && !welcomeEl.hidden) renderPinnedWelcome();
             updatePrompt();
             printHtml(
               `<span class="t-green">Admin mode active (read/write).</span> ` +
@@ -1436,6 +1446,7 @@ export function createLinuxShell({
         if (isRoot) {
           await api.logout();
           isRoot = false;
+          if (welcomeEl && !welcomeEl.hidden) renderPinnedWelcome();
           updatePrompt();
           printHtml(`<span class="t-dim">Logged out — switched to guest (read-only) mode. Run <span class="t-amber">welcome</span> to refresh.</span>`, { echoCmd: echo });
         } else {
@@ -1516,6 +1527,7 @@ export function createLinuxShell({
 
   function setAdminState(authed) {
     isRoot = Boolean(authed);
+    if (welcomeEl && !welcomeEl.hidden) renderPinnedWelcome();
     updatePrompt();
   }
 
